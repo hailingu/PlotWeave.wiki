@@ -1,40 +1,49 @@
 # PlotWeave
 
-**PlotWeave** 是一款面向短剧创作者的可视化桌面工具：它把剧本、场景、角色、道具和剧情分支放到同一张可编辑画布中，让创作者直观看见故事结构、组织多线叙事，并将成果导出为可继续加工的文档。
+**在一张画布上，把故事编成剧本。**
+
+PlotWeave 是面向短剧创作者的 macOS 可视化创作工具。用节奏、场景、对白、分支、分镜与图片组织故事，完善分集与设定，再将创作成果导出。
 
 ## 可以做什么
 
-- 在无限画布上创建、编辑、连接和整理场景、桥段与对白节点，编排多线剧情、反转与多结局。
-- 集中管理角色、场景、道具等设定，并与剧情节点关联，保证跨场景引用一致。
-- 多选节点六方向对齐、22 单位网格吸附；对齐、拖动与方向键移动均支持撤销重做。
-- 导出 Markdown 剧本（含分镜附录）与结构化 JSON（完整节点、分支、设定与资产引用）。
-- 画布内 AI 文生图（角色垫图、场景底图、分镜关键帧），生成结果保存为项目资产；需自行配置兼容的 AI Provider。
+- **构建故事**：六类节点与剧情连线，在画布上浏览整体结构、分支和多结局。
+- **组织创作**：分集与大纲、角色和地点设定、参考图片与素材管理。
+- **整理画布**：拖动、多选、自动排布、六方向对齐和网格吸附，支持撤销与重做。
+- **可选 AI**：自配 Provider 和模型，在项目内对话、预览并执行修改，或为图片节点生成参考图。
+- **交付剧本**：导出 Markdown 与分镜附录，可选创作大纲；JSON 保留结构和资产引用。
 
-## 当前状态
+## 开始使用
 
-| 线索 | 状态 |
+1. 按[[快速上手]]完成准备，创建自己的短剧或打开内置合成示例“午夜出租车”。示例用于展示创作流程。
+2. 在画布中添加并连接场景、对白等节点，使用大纲组织分集。
+3. 完善角色、地点、分镜和素材，检查保存状态，再预览并导出剧本。
+
+## 当前版本
+
+| 项目 | 状态 |
 | --- | --- |
-| 最新发布 | [v0.2.0](https://github.com/hailingu/PlotWeave/releases/tag/v0.2.0)（2026-10-02，仅源码归档，未提供安装包）：画布编辑、分支叙事、设定管理、Markdown/JSON 导出、对齐吸附、首版 AI 文生图 |
-| 应用基线 | Tauri + React/TypeScript + React Flow 前端，Rust 后端（`src/`、`src-tauri/`、`crates/`） |
-| 原生迁移（进行中） | `native/` 下的 SwiftUI/AppKit 应用：Swift 承接业务界面与存储、素材、偏好、密钥、模型服务；React Flow 保留画布，运行于 WKWebView；原生应用不链接 Rust 与历史 C ABI |
+| 源码版本 | [v0.3.0](https://github.com/hailingu/PlotWeave/releases/tag/v0.3.0)，仅源码 tag 与自动归档，无二进制安装包 |
+| 当前应用 | SwiftUI/AppKit 原生界面与 Swift 服务，WKWebView 中运行 React Flow 画布 |
+| 保留基线 | Tauri / React / Rust，用于既有宿主与合同回归；原生应用不链接 Rust |
+| 支持平台 | macOS 26.0+；Windows 不受支持，Linux 未验证 |
 
-支持平台仅为 **macOS**；不支持 Windows，Linux 亦无本仓库的构建与测试覆盖。
+AI 需要自行配置服务和密钥，可能产生服务费用。JSON 不包含媒体文件或独立 AI 会话，不能当作完整备份，目前也无 JSON 导入入口。视频制作、资产收藏回库尚未实现，VoiceOver 不受支持。完整限制见 [v0.3.0 发布说明](https://github.com/hailingu/PlotWeave/blob/main/docs/releases/v0.3.0.md)。
 
 ## 页面导航
 
 | 页面 | 内容 |
 | --- | --- |
-| [[快速上手]] | 平台与工具链要求、环境搭建、常用命令 |
-| [[架构概览]] | 仓库布局、四个代码区、原生应用架构 |
-| [[开发工作流]] | 分支与 PR 模型、持续集成、提交规范、发布流程 |
-| [[质量门禁]] | 版本化 Git 钩子、完整质量门、覆盖率与 SonarQube、尺寸上限 |
-| [[数据模型]] | ProjectDocument v1、主题索引、加载归一化 |
-| [[测试策略]] | 前端 / Rust / 原生三端测试与架构守卫 |
-| [[文档地图]] | `docs/` 全量导览与议题规范 |
+| [[快速上手]] | 创作流程、源码获取与构建入口 |
+| [[架构概览]] | 当前原生应用、React 画布与保留的 Tauri/Rust 基线 |
+| [[开发工作流]] | develop / main、PR、CI 与源码发布 |
+| [[质量门禁]] | 提交门禁、按范围推送、ub-mode 和证据 |
+| [[数据模型]] | 项目、设定、资产与导出边界 |
+| [[测试策略]] | 前端、Rust、原生验证与人工验收范围 |
+| [[文档地图]] | 产品、设计、开发与版本文档入口 |
 
 ## 关键链接
 
-- [仓库](https://github.com/hailingu/PlotWeave) · [议题](https://github.com/hailingu/PlotWeave/issues) · [拉取请求](https://github.com/hailingu/PlotWeave/pulls) · [发布](https://github.com/hailingu/PlotWeave/releases) · [CI](https://github.com/hailingu/PlotWeave/actions)
-- [README.md](https://github.com/hailingu/PlotWeave/blob/dev/README.md)（产品介绍与源码运行） · [AGENTS.md](https://github.com/hailingu/PlotWeave/blob/dev/AGENTS.md)（全仓库贡献政策） · [开发工作流文档](https://github.com/hailingu/PlotWeave/blob/dev/docs/development/workflow.md)
+- [产品 README](https://github.com/hailingu/PlotWeave/blob/main/README.md) · [用户上手指南](https://github.com/hailingu/PlotWeave/blob/main/docs/guide/quick-start.md) · [源码发布](https://github.com/hailingu/PlotWeave/releases)
+- [反馈问题](https://github.com/hailingu/PlotWeave/issues) · [拉取请求](https://github.com/hailingu/PlotWeave/pulls) · [CI](https://github.com/hailingu/PlotWeave/actions)
 
-> 本 Wiki 是仓库文档的导览与概览，不是权威来源：完整内容以 [`dev` 分支](https://github.com/hailingu/PlotWeave/tree/dev)下的 [README](https://github.com/hailingu/PlotWeave/blob/dev/README.md) 与 [`docs/`](https://github.com/hailingu/PlotWeave/tree/dev/docs) 为准，Wiki 随演进同步更新。
+本 Wiki 是使用入口与文档导览。发布能力以版本 tag 的 README、发布说明和源码为准；开发中的变更见 [develop](https://github.com/hailingu/PlotWeave/tree/develop)。同步日期：2026-11-04。
